@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Calendar</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="year" id="year-label"></div>
+      </div>
+
+      <div class="topbar-center">
+        <button class="nav-btn" id="prev-month" type="button" aria-label="Oldingi oy">‹</button>
+        <div class="month" id="month-label"></div>
+        <button class="nav-btn" id="next-month" type="button" aria-label="Keyingi oy">›</button>
+      </div>
+
+      <div class="topbar-right">
+        <button class="nav-btn outline" id="today" type="button">Bugun</button>
+
+        <div class="notify">
+          <button
+            class="nav-btn outline notify-btn"
+            id="notify-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="notify-popover"
+            title="Keyingi 5 kun"
+          >
+            <svg
+              class="bell"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="badge" id="notify-count" hidden>0</span>
+          </button>
+
+          <div class="notify-popover hidden" id="notify-popover" role="dialog" aria-label="Keyingi 5 kun">
+            <div class="notify-title">Keyingi 5 kun</div>
+            <ul class="notify-list" id="notify-list"></ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card calendar-card" aria-label="Calendar">
+        <div class="dow-row" aria-hidden="true">
+          <div class="week-col"></div>
+          <div class="dow">Du</div>
+          <div class="dow">Se</div>
+          <div class="dow">Ch</div>
+          <div class="dow">Pa</div>
+          <div class="dow">Ju</div>
+          <div class="dow weekend">Sh</div>
+          <div class="dow weekend">Ya</div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Month grid"></div>
+      </section>
+
+      <section class="card panel" aria-label="Tasks for selected day">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="selected-date">—</h2>
+            <div class="panel-subtitle" id="selected-subtitle"></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" id="open-add" type="button">+ Task</button>
+          </div>
+        </div>
+
+        <form id="create-form" class="form hidden">
+          <label class="field">
+            <span class="label">Title</span>
+            <input id="title" name="title" type="text" maxlength="200" required placeholder="Masalan: Dars qilish" />
+          </label>
+          <label class="field">
+            <span class="label">Description (optional)</span>
+            <textarea id="description" name="description" rows="2" maxlength="1000" placeholder="Izoh…"></textarea>
+          </label>
+          <div class="actions">
+            <button class="btn primary" id="submit-btn" type="submit">Saqlash</button>
+            <button class="btn" id="cancel-add" type="button">Bekor</button>
+          </div>
+        </form>
+
+        <div id="status" class="status" aria-live="polite"></div>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
