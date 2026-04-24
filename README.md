@@ -17,9 +17,9 @@ FastAPI + PostgreSQL + SQLAlchemy asosida yozilgan Task CRUD API. Root (`/`) da 
    - macOS/Linux: `cp .env.example .env`
 2. Run: `docker compose up --build`
 
-UI: `http://localhost:8000/`  
-Docs: `http://localhost:8000/docs`  
-Health: `http://localhost:8000/health`
+UI: `http://localhost:8001/` `yoki 8000 .envdagidek` 
+Docs: `http://localhost:8001/docs`  
+Health: `http://localhost:8001/health`
 
 Portni o‘zgartirish uchun `.env` ichida `WEB_PORT` ni almashtiring (default: `8001`).
 
